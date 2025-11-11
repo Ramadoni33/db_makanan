@@ -1,0 +1,4 @@
+- [x] Update routes/web.php to use penjualController instead of UserController
+- [x] Fix app/Http/Controllers/penjualController.php index method to properly fetch penjuals and return correct view
+- [x] Update penjualController to handle CRUD operations properly
+- [x] Fix PUT method support for route penjual by extending base Controller

@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('penjualans', function (Blueprint $table) {
+            $table->date('tanggal')->nullable();
+            $table->decimal('bayar', 15, 2)->nullable();
+            $table->decimal('diskon', 5, 2)->default(0);
+            $table->decimal('total', 15, 2)->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('penjualans', function (Blueprint $table) {
+            $table->dropColumn(['tanggal', 'bayar', 'diskon', 'total']);
+        });
+    }
+};
